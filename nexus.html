@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE NEXUS Career Fest | Career Weekend - 29's Ascent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap.css">
+    
+    <style>
+        /* --- General & Color Scheme --- */
+        :root {
+            --primary-color: #861a36; /* 29's Ascent Accent Red */
+            --secondary-color: #f8f9fa; /* Faint Grey */
+            --light-color: #ffffff;    /* White */
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color); /* Main color is white */
+            color: var(--dark-color);
+        }
+
+        h1, h2, h3, h4, .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navbar & Sidebar Styling --- */
+        .navbar-custom {
+            background-color: var(--light-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-link-custom {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--light-color) !important;
+            background-color: var(--primary-color);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Hidden by default */
+            width: 250px;
+            height: 100%;
+            background-color: var(--primary-color);
+            padding: 20px;
+            transition: left 0.3s;
+            z-index: 1050;
+        }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+        .sidebar a {
+            color: var(--light-color) !important;
+            padding: 10px 0;
+            display: block;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar .close-btn {
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        /* --- Section Styling & Hover Effects --- */
+        .bg-light-grey {
+            background-color: var(--secondary-color);
+        }
+
+        .card-custom {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(134, 26, 54, 0.2); /* Accent shadow on hover */
+        }
+        
+        /* Specific styling for event highlights/features */
+        .feature-item {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateX(5px);
+        }
+
+        .schedule-item {
+            background-color: var(--light-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .schedule-item:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- Hero Section Specific --- */
+        #hero {
+            background-image: url('https://via.placeholder.com/1500x800/861a36/FFFFFF?text=THE+NEXUS+Career+Fest'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            padding: 100px 0;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+        #hero .container {
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for text */
+            padding: 40px;
+            border-radius: 10px;
+        }
+        #hero h1 {
+            color: var(--light-color) !important;
+            font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive font size */
+        }
+        #hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-offset="50">
+
+    <nav id="main-nav" class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-primary">29's</span> Ascent ✨ | Career Fest
+            </a>
+            
+            <button class="navbar-toggler d-lg-none" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" onclick="toggleSidebar()">
+                <span class="fas fa-bars text-primary"></span>
+            </button>
+
+            <!-- <div class="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#about">About NEXUS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#highlights">Highlights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#schedule">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#speakers">Speakers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom btn btn-outline-primary ms-lg-3" href="#register">Register</a>
+                    </li>
+                </ul>
+            </div> -->
+
+
+
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></div>
+         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+    </div>
+    
+    <main class="pt-5 mt-5">
+
+        <header id="hero">
+            <div class="container text-center" data-aos="zoom-in" data-aos-easing="ease-out-back">
+                <p class="lead mb-2 fw-bold text-white">29's Ascent Presents</p>
+                <h1 class="fw-bold mb-3">THE NEXUS Career Fest</h1>
+                <h2 class="h3 fw-light mb-4 text-white">Your Gateway to Future Success!</h2>
+                <p class="lead text-white-50 mb-4">
+                    Unlock your potential with a weekend packed with career development, skill building, and unparalleled opportunities.
+                </p>
+                <a href="#register" class="btn btn-primary btn-lg shadow-lg" style="background-color: var(--primary-color); border-color: var(--primary-color);">
+                    Stay Tunned to know date and time! <i class="fas fa-arrow-alt-circle-right ms-2"></i>
+                </a>
+            </div>
+        </header>
+
+        <section id="about" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">About THE NEXUS Career Fest</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                        <img src="https://via.placeholder.com/600x400/861a36/FFFFFF?text=Career+Development+Event" class="img-fluid rounded shadow-lg" alt="Career Fest">
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <p class="lead">
+                            **THE NEXUS Career Fest** by **29's Ascent** is a transformative monthly career weekend designed for all university students, regardless of their department or career aspirations. Our mission is to bridge the gap between academic knowledge and real-world career demands.
+                        </p>
+                        <p>
+                            Each month, we bring together industry leaders, innovators, and mentors to provide you with insights, practical skills, and networking opportunities that will propel your career forward. Expect a dynamic blend of interactive sessions, hands-on workshops, and direct engagement with potential employers.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Tailored for *every* student, *every* department.</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Monthly dose of career empowerment.</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Connecting you to your future.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="highlights" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">What You'll Experience</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-item">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+                            <h4>Engaging Presentations</h4>
+                            <p>Hear from industry titans and emerging leaders on current trends, future forecasts, and pathways to success in various fields.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-item">
+                            <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                            <h4>Interactive Hackathons</h4>
+                            <p>Challenge your problem-solving skills in team-based competitions. Get hands-on experience and build your portfolio.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-item">
+                            <i class="fas fa-lightbulb fa-3x text-primary mb-3"></i>
+                            <h4>New Opportunities & Insights</h4>
+                            <p>Discover internships, mentorship programs, and entry-level positions directly from top companies and startups.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-item">
+                            <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                            <h4>Digital & Non-Digital Skills</h4>
+                            <p>Workshops on highly demanded skills like data analysis, digital marketing, project management, public speaking, and negotiation.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-item">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h4>Innovative Techniques</h4>
+                            <p>Learn cutting-edge methodologies, creative problem-solving approaches, and effective strategies for personal and professional growth.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-item">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h4>Networking Power Hour</h4>
+                            <p>Connect with peers, mentors, and recruiters. Build invaluable relationships that can open doors to future success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section id="schedule" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Event Schedule: [Month, Year] Edition</h2>
+                <p class="text-center mb-5 lead">A peek into your power-packed career weekend!</p>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h3 class="text-primary mb-4" data-aos="fade-right">Day 1: Foundation & Digital Frontiers</h3>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="100">
+                            <strong>9:00 AM - 9:30 AM:</strong> Registration & Welcome Breakfast
+                        </div>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="200">
+                            <strong>9:30 AM - 10:30 AM:</strong> Keynote: "The Evolving Job Market & Your Place In It"
+                        </div>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="300">
+                            <strong>10:30 AM - 12:00 PM:</strong> Workshop: "Mastering Digital Marketing for Any Career"
+                        </div>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="400">
+                            <strong>12:00 PM - 1:00 PM:</strong> Lunch & Networking Mixer
+                        </div>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="500">
+                            <strong>1:00 PM - 3:00 PM:</strong> Hackathon Kick-off: Problem Statement & Team Formation
+                        </div>
+                        <div class="schedule-item" data-aos="fade-right" data-aos-delay="600">
+                            <strong>3:00 PM - 4:30 PM:</strong> Panel Discussion: "Non-Traditional Career Paths & Entrepreneurship"
+                        </div>
+
+                        <h3 class="text-primary mt-5 mb-4" data-aos="fade-left">Day 2: Skills, Opportunities & Future Mapping</h3>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="100">
+                            <strong>9:00 AM - 9:30 AM:</strong> Coffee & Recap
+                        </div>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="200">
+                            <strong>9:30 AM - 11:00 AM:</strong> Workshop: "Public Speaking & Presentation Mastery"
+                        </div>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="300">
+                            <strong>11:00 AM - 12:30 PM:</strong> "Meet the Recruiters" Session: Speed Mentoring & Q&A
+                        </div>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="400">
+                            <strong>12:30 PM - 1:30 PM:</strong> Lunch
+                        </div>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="500">
+                            <strong>1:30 PM - 3:00 PM:</strong> Hackathon Presentations & Awards Ceremony
+                        </div>
+                        <div class="schedule-item" data-aos="fade-left" data-aos-delay="600">
+                            <strong>3:00 PM - 4:00 PM:</strong> Closing Remarks & Future Opportunities from 29's Ascent
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+            <!-- <section id="speakers" class="py-5 bg-light-grey">
+                <div class="container">
+                    <h2 class="section-title text-center" data-aos="fade-down">Our Esteemed Speakers & Mentors</h2>
+                    <p class="text-center mb-5 lead">Learn from the best in the industry who are shaping tomorrow's leaders.</p>
+
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="card card-custom p-3 text-center">
+                                <img src="https://via.placeholder.com/200x200/861a36/FFFFFF?text=Speaker+1" class="rounded-circle mx-auto mb-3" alt="Speaker Name 1" style="width: 150px; height: 150px; object-fit: cover;">
+                                <h5 class="card-title text-primary">Dr. Aliyah Bello</h5>
+                                <p class="card-text text-muted">CEO, Innovate Africa Tech</p>
+                                <p class="small">Expert in AI & Future of Work</p>
+                                <div class="d-flex justify-content-center">
+                                    <a href="#" class="text-primary mx-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card card-custom p-3 text-center">
+                                <img src="https://via.placeholder.com/200x200/861a36/FFFFFF?text=Speaker+2" class="rounded-circle mx-auto mb-3" alt="Speaker Name 2" style="width: 150px; height: 150px; object-fit: cover;">
+                                <h5 class="card-title text-primary">Mr. Chidi Okoro</h5>
+                                <p class="card-text text-muted">Lead Consultant, Growth Edge Solutions</p>
+                                <p class="small">Strategy & Personal Branding</p>
+                                <div class="d-flex justify-content-center">
+                                    <a href="#" class="text-primary mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="card card-custom p-3 text-center">
+                                <img src="https://via.placeholder.com/200x200/861a36/FFFFFF?text=Speaker+3" class="rounded-circle mx-auto mb-3" alt="Speaker Name 3" style="width: 150px; height: 150px; object-fit: cover;">
+                                <h5 class="card-title text-primary">Ms. Fatima Yusuf</h5>
+                                <p class="card-text text-muted">Founder, Eco-Connect Ventures</p>
+                                <p class="small">Sustainable Entrepreneurship</p>
+                                <div class="d-flex justify-content-center">
+                                    <a href="#" class="text-primary mx-2"><i class="fab fa-instagram fa-lg"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section> -->
+
+        <!-- <section id="register" class="py-5 text-center bg-white">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">Ready to Power Up Your Career?</h2>
+                <p class="lead mb-4">Don't miss the next **NEXUS Career Fest**! Register now to secure your spot and transform your future.</p>
+                <form class="row justify-content-center g-3">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control form-control-lg" placeholder="Full Name" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="email" class="form-control form-control-lg" placeholder="University Email" required>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-select-lg" required>
+                            <option selected disabled value="">Your Department</option>
+                            <option>Engineering</option>
+                            <option>Sciences</option>
+                            <option>Arts & Humanities</option>
+                            <option>Social Sciences</option>
+                            <option>Management Sciences</option>
+                            <option>Law</option>
+                            <option>Medicine</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-lg w-50" style="background-color: var(--primary-color); color: var(--light-color);">
+                            Register for the Next Fest!
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section> -->
+
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="m-0">&copy; 2025 **29's Ascent**. All Rights Reserved. | THE NEXUS Career Fest.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="bootstrap.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        // Setting `mirror: true` allows animations to re-trigger when scrolling back up.
+        AOS.init({
+            duration: 1000,      // animations will take 1 second
+            once: false,         // animations will happen every time you scroll up/down
+            mirror: true,        // enables re-animating elements when scrolling back up
+            easing: 'ease-in-out', // smooth animation timing
+        });
+
+        // Toggle Sidebar Function for Mobile Menu
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside (on the main content) - optional enhancement
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('.navbar-toggler');
+            
+            // Check if the sidebar is open and the click is outside the sidebar AND not on the toggle button
+            if (sidebar.classList.contains('show') && !sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                toggleSidebar();
+            }
+        });
+
+        // Optional: Smooth scroll for nav links (if not using Bootstrap's scrollspy perfectly)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

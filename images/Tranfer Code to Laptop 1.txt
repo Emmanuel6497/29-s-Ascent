@@ -1,0 +1,1731 @@
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="..." class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Grid Example</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+      /* Optional: Add some styling to visualize the grid components */
+      .row > div {
+        background-color: #f1f1f1;
+        border: 1px solid #c9c9c9;
+        padding: 10px;
+        text-align: center;
+      }
+      .container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container">
+      <h1>Bootstrap Grid System Example</h1>
+      
+      <div class="row">
+        
+        <div class="col-md-4 col-12">Column 1 (md-4)</div>
+        <div class="col-md-4 col-12">Column 2 (md-4)</div>
+        <div class="col-md-4 col-12">Column 3 (md-4)</div>
+        
+      </div>
+      
+      <div class="row mt-4">
+        <div class="col">Single Full-Width Column (col)</div>
+      </div>
+      
+      <div class="row mt-4">
+        <div class="col-sm-8">Main Content (sm-8)</div>
+        <div class="col-sm-4">Sidebar (sm-4)</div>
+      </div>
+
+    </div> 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Grid Example</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+      /* Optional: Add some styling to visualize the grid components */
+      .row > div {
+        background-color: #f1f1f1;
+        border: 1px solid #c9c9c9;
+        padding: 10px;
+        text-align: center;
+      }
+      .container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container">
+      <h1>Bootstrap Grid System Example</h1>
+      
+      <div class="row">
+        
+        <div class="col-md-4 col-12">Column 1 (md-4)</div>
+        <div class="col-md-4 col-12">Column 2 (md-4)</div>
+        <div class="col-md-4 col-12">Column 3 (md-4)</div>
+        
+      </div>
+      
+      <div class="row mt-4">
+        <div class="col">Single Full-Width Column (col)</div>
+      </div>
+      
+      <div class="row mt-4">
+        <div class="col-sm-8">Main Content (sm-8)</div>
+        <div class="col-sm-4">Sidebar (sm-4)</div>
+      </div>
+
+    </div> 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bordered Bootstrap Container</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <style>
+      /* Optional: Set a background color for the body to make the container stand out */
+      body {
+        background-color: #f8f9fa; 
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container border border-primary border-3 rounded-3 p-4 mt-5">
+      
+      <div class="row">
+        <div class="col-12 text-center">
+          <h2>Container with a Custom Border</h2>
+          <p class="lead">This container uses Bootstrap utility classes for borders, color, thickness, and radius.</p>
+          <p>This content is nicely padded thanks to the <code>.p-4</code> class, keeping it away from the blue border.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  </body> 
+</html>
+
+/**SECTION 4**/
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Bordered Grid</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        .bordered-container {
+            /* Adds a border around the main container */
+            border: 3px solid #000; 
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .bordered-row {
+            /* Overrides Bootstrap's negative margin to prevent misalignment with the container border */
+            margin-left: 0;
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container bordered-container">
+
+        <div class="row bordered-row">
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 1,1
+            </div>
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 1,2
+            </div>
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 1,3
+            </div>
+        </div>
+        
+        <div class="row bordered-row">
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 2,1
+            </div>
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 2,2
+            </div>
+            <div class="col-4 border p-3 m-1 text-center bg-light">
+                Cell 2,3
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+
+
+
+
+/**Sign-up form starts**/
+
+//**HTML script Starts**//
+<!-- From Uiverse.io by ammarsaa --> 
+<form class="form">
+    <p class="title">Register </p>
+    <p class="message">Signup now and get full access to our app. </p>
+        <div class="flex">
+        <label>
+            <input class="input" type="text" placeholder="" required="">
+            <span>Firstname</span>
+        </label>
+
+        <label>
+            <input class="input" type="text" placeholder="" required="">
+            <span>Lastname</span>
+        </label>
+    </div>  
+            
+    <label>
+        <input class="input" type="email" placeholder="" required="">
+        <span>Email</span>
+    </label> 
+        
+    <label>
+        <input class="input" type="password" placeholder="" required="">
+        <span>Password</span>
+    </label>
+    <label>
+        <input class="input" type="password" placeholder="" required="">
+        <span>Confirm password</span>
+    </label>
+    <button class="submit">Submit</button>
+    <p class="signin">Already have an acount ? <a href="#">Signin</a> </p>
+</form>
+//**HTML script ends**//
+
+/* From Uiverse.io by ammarsaa */ 
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 350px;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  color: #00bfff;
+}
+
+.title::before {
+  width: 18px;
+  height: 18px;
+}
+
+.title::after {
+  width: 18px;
+  height: 18px;
+  animation: pulse 1s linear infinite;
+}
+
+.title::before,
+.title::after {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  left: 0px;
+  background-color: #00bfff;
+}
+
+.message, 
+.signin {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.signin {
+  text-align: center;
+}
+
+.signin a:hover {
+  text-decoration: underline royalblue;
+}
+
+.signin a {
+  color: #00bfff;
+}
+
+.flex {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+
+.form label {
+  position: relative;
+}
+
+.form label .input {
+  background-color: #333;
+  color: #fff;
+  width: 100%;
+  padding: 20px 05px 05px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 10px;
+}
+
+.form label .input + span {
+  color: rgba(255, 255, 255, 0.5);
+  position: absolute;
+  left: 10px;
+  top: 0px;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.form label .input:placeholder-shown + span {
+  top: 12.5px;
+  font-size: 0.9em;
+}
+
+.form label .input:focus + span,
+.form label .input:valid + span {
+  color: #00bfff;
+  top: 0px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.input {
+  font-size: medium;
+}
+
+.submit {
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  transform: .3s ease;
+  background-color: #00bfff;
+}
+
+.submit:hover {
+  background-color: #00bfff96;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/** Sign-up form ends**/
+
+</body>
+</html>
+
+
+
+
+
+
+
+//**29's Ascent project HTML script starts**//
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>29's Ascent | Rise in Christ, Excel in Life</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar fixed-top navbar-expand-lg custom-navbar">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand" href="#">29's **Ascent**</a>
+
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="fas fa-bars menu-toggle-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">Our DNA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ministries">Ministries</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#career">Ascent Hub</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#salvation">Salvation</a></li>
+                    <li class="nav-item"><a class="btn btn-sm nav-cta-btn" href="#contact">Connect</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end custom-sidebar d-lg-none" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">29's **Ascent**</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#about">Our DNA</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#ministries">Ministries</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#career">Ascent Hub</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#salvation">Salvation</a></li>
+                <li class="nav-item"><a class="btn nav-cta-btn w-100 mt-3" data-bs-dismiss="offcanvas" href="#contact">Connect</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <header id="welcomeCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner full-height-carousel">
+            <div class="carousel-item active" style="background-image: url('images/slide1.jpg');">
+                <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100">
+                    <h1 class="display-3 fw-bold">Welcome to 29's **Ascent**</h1>
+                    <p class="lead">Rising in Christ, Excelling in Academics and Career.</p>
+                    <a href="#about" class="btn btn-lg carousel-btn mt-3">Discover Our Purpose <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('images/slide2.jpg');">
+                <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100">
+                    <h1 class="display-3 fw-bold">**Ascend** in Wisdom. **Impact** Your World.</h1>
+                    <p class="lead">Equipping you for greatness through faith and academic excellence.</p>
+                    <a href="#events" class="btn btn-lg carousel-btn mt-3">View Upcoming Events <i class="fas fa-calendar-alt ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <section id="about" class="py-5 py-md-7 container scroll-anim fade-in-up">
+            <div class="text-center">
+                <h2 class="display-5 fw-bold mb-4">Our DNA: **Faith**. Focus. Future.</h2>
+                <p class="lead text-muted mb-5">We are a vibrant community of students committed to **radical faith** and **remarkable excellence** on campus.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-dna text-center h-100 p-4 scroll-anim slide-in-left" data-delay="100">
+                        <i class="fas fa-bible fa-3x mb-3 text-warning"></i>
+                        <h5 class="fw-bold">Rooted in Scripture</h5>
+                        <p>Discover the unchanging truth that gives life, purpose, and direction. Your foundation for an unshakable life.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-dna text-center h-100 p-4 scroll-anim fade-in-up" data-delay="300">
+                        <i class="fas fa-crosshairs fa-3x mb-3 text-warning"></i>
+                        <h5 class="fw-bold">Driven by Purpose</h5>
+                        <p>Understand your calling as a student and leader. God has a plan for your academic and professional life.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-dna text-center h-100 p-4 scroll-anim slide-in-right" data-delay="500">
+                        <i class="fas fa-users fa-3x mb-3 text-warning"></i>
+                        <h5 class="fw-bold">Community of Love</h5>
+                        <p>Find family and genuine support. We grow best when we grow together in love and accountability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="career" class="py-5 py-md-7 bg-light scroll-anim fade-in-up">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0 scroll-anim slide-in-left">
+                        <h2 class="display-5 fw-bold mb-3">**Ascent Hub:** Excellence Beyond the Classroom</h2>
+                        <p class="lead">Christ is not just for Sundays; He is for your Monday classes and Friday deadlines. We equip you with the **spiritual and practical tools** to excel in your field.</p>
+                        <ul class="list-unstyled student-benefits">
+                            <li><i class="fas fa-check-circle me-2"></i> Career Mentorship Programs</li>
+                            <li><i class="fas fa-check-circle me-2"></i> Academic Study Groups</li>
+                            <li><i class="fas fa-check-circle me-2"></i> Leadership Development Workshops</li>
+                        </ul>
+                        <a href="#" class="btn btn-lg btn-warning mt-3">Access Resources</a>
+                    </div>
+                    <div class="col-lg-6 scroll-anim slide-in-right">
+                        <div class="image-placeholder shadow-lg" style="background-image: url('images/career.jpg');"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="salvation" class="py-5 py-md-7 text-white text-center salvation-gradient scroll-anim zoom-in">
+            <div class="container">
+                <h2 class="display-4 fw-bold mb-4">The **Ascension** Begins Here.</h2>
+                <p class="lead mb-5">The greatest journey is the journey to Christ. If you've been looking for meaning, belonging, and a fresh start—you've found it.</p>
+                <div class="col-lg-8 mx-auto p-4 p-md-5 salvation-box shadow-lg">
+                    <h3 class="fw-bold mb-3">**Accept Christ, Accept Ascent.**</h3>
+                    <p class="mb-4">It's simple: believe in your heart, confess with your mouth. Your purpose is waiting. Click below for a confidential conversation.</p>
+                    <a href="mailto:pastor@29ascent.org?subject=I Want to Give My Life to Christ" class="btn btn-lg btn-light salvation-cta">I Choose to Ascend Today <i class="fas fa-hand-holding-heart ms-2"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-5 py-md-7 container">
+            <div class="text-center">
+                <h2 class="display-5 fw-bold mb-5">Moments of Ascent & Fellowship</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card gallery-card h-100 scroll-anim fade-in-bottom" data-delay="100">
+                        <div class="gallery-img" style="background-image: url('images/photo1.jpg');"></div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Prayer Vigil</h5>
+                            <p class="card-text text-muted">Late night intercession for the campus.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card gallery-card h-100 scroll-anim fade-in-bottom" data-delay="200">
+                         <div class="gallery-img" style="background-image: url('images/photo2.jpg');"></div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Study Break Hangout</h5>
+                            <p class="card-text text-muted">Fellowship and fun after exams.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card gallery-card h-100 scroll-anim fade-in-bottom" data-delay="300">
+                        <div class="gallery-img" style="background-image: url('images/photo3.jpg');"></div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Leadership Retreat</h5>
+                            <p class="card-text text-muted">Equipping the next generation of campus leaders.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card gallery-card h-100 scroll-anim fade-in-bottom" data-delay="400">
+                        <div class="gallery-img" style="background-image: url('images/photo4.jpg');"></div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Graduation Sunday</h5>
+                            <p class="card-text text-muted">Celebrating our ascending graduates.</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2025 **29's Ascent**. Campus Ministry for Excellence.</p>
+            <div class="social-links">
+                <a href="#" class="text-white mx-2"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-youtube fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+/**. CSS   **/
+
+:root {
+    --primary-color: #A31F41; /* Deep Burgundy/Maroon */
+    --secondary-color: #F8B400; /* Gold/Amber */
+    --text-dark: #2c3e50;
+    --text-light: #ecf0f1;
+    --font-poppins: 'Poppins', sans-serif;
+}
+
+/* Global Reset and Typography */
+body {
+    font-family: var(--font-poppins);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+h1, h2, h3, .display-3, .display-4, .display-5 {
+    font-weight: 700;
+}
+.text-warning {
+    color: var(--secondary-color) !important;
+}
+
+/* 1. Navbar Customization (Modern and Clean) */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    padding: 0.8rem 0;
+}
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--primary-color) !important;
+}
+.nav-link {
+    font-weight: 500;
+    color: var(--text-dark) !important;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 3px solid transparent;
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    border-bottom: 3px solid var(--secondary-color);
+}
+.nav-cta-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-left: 15px;
+    transition: background-color 0.3s;
+}
+.nav-cta-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+}
+.menu-toggle-icon {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/* Mobile Sidebar Styling (Offcanvas) */
+.custom-sidebar {
+    background-color: var(--text-dark); /* Dark background for unique contrast */
+    color: white;
+}
+.custom-sidebar .offcanvas-title {
+    color: var(--secondary-color);
+    font-weight: 900;
+}
+.custom-sidebar .nav-link {
+    color: white !important;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+.custom-sidebar .nav-link:hover {
+    background-color: var(--primary-color);
+}
+
+/* 2. Full-Screen Carousel Styling */
+.full-height-carousel {
+    height: 95vh; /* Takes up almost the whole screen */
+    margin-top: 56px; /* Space for the fixed navbar */
+}
+.carousel-item {
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.carousel-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay for text contrast */
+}
+.carousel-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: 0; /* Override Bootstrap default padding */
+}
+.carousel-caption h1, .carousel-caption p {
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+.carousel-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+    font-weight: 600;
+    border: none;
+    transition: transform 0.3s;
+}
+.carousel-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* 3. Section Styling */
+main {
+    padding-top: 0;
+}
+.card-dna {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.card-dna:hover {
+    box-shadow: 0 15px 40px rgba(163, 31, 65, 0.1);
+    transform: translateY(-5px);
+}
+
+/* Ascent Hub */
+.image-placeholder {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+.student-benefits {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+.student-benefits li {
+    margin-bottom: 0.5rem;
+    text-align: left;
+    color: var(--primary-color);
+}
+.student-benefits .fa-check-circle {
+    color: var(--secondary-color);
+}
+
+/* Salvation Section */
+.salvation-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #7d1832 100%);
+}
+.salvation-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.salvation-box h3 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+}
+.salvation-cta {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+.salvation-cta:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Gallery Cards (Picture Emphasis) */
+.gallery-card {
+    border: none;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.gallery-card:hover {
+    transform: translateY(-5px);
+}
+.gallery-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-top-left-radius: calc(0.375rem - 1px);
+    border-top-right-radius: calc(0.375rem - 1px);
+    transition: transform 0.5s;
+}
+.gallery-card:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+
+/* 4. SCROLL ANIMATIONS (Unique and Dynamic) */
+.scroll-anim {
+    opacity: 0; /* Hidden initially */
+    transition: opacity 1s ease-out, transform 1s ease-out; /* Base transition */
+}
+/* Styles for when .show is added by JS */
+.fade-in-up {
+    transform: translateY(50px);
+}
+.slide-in-left {
+    transform: translateX(-50px);
+}
+.slide-in-right {
+    transform: translateX(50px);
+}
+.zoom-in {
+    transform: scale(0.9);
+}
+/* Staggered animation for cards */
+.scroll-anim[data-delay].show {
+    transition-delay: calc(var(--delay) * 1ms);
+}
+/* Final visible state */
+.scroll-anim.show {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+}
+
+/* 5. Mobile Adjustments */
+@media (max-width: 992px) {
+    .full-height-carousel {
+        height: 70vh;
+    }
+    .carousel-caption h1 {
+        font-size: 2.5rem;
+    }
+    .carousel-caption p {
+        font-size: 1.2rem;
+    }
+    .carousel-btn {
+        padding: 10px 20px;
+    }
+}
+
+
+
+/**JavaScript**/
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ---------------------------------------------
+    // 1. Scroll Animation Logic (Intersection Observer)
+    //    Makes elements animate as they come into view, and re-animate on scroll-up.
+    // ---------------------------------------------
+
+    const observerOptions = {
+        root: null, // relative to the viewport
+        rootMargin: '0px',
+        threshold: 0.2 // Trigger when 20% of the element is visible
+    };
+
+    const observerCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Element is visible
+                const delay = entry.target.getAttribute('data-delay') || 0;
+                entry.target.style.setProperty('--delay', delay);
+                entry.target.classList.add('show');
+            } else {
+                // Element is out of view (for scroll-up re-animation)
+                entry.target.classList.remove('show');
+            }
+        });
+    };
+
+    const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Observe all elements with the .scroll-anim class
+    const scrollAnimElements = document.querySelectorAll('.scroll-anim');
+    scrollAnimElements.forEach(el => {
+        scrollObserver.observe(el);
+    });
+
+    // ---------------------------------------------
+    // 2. Dynamic Navbar Background on Scroll
+    //    Makes the navbar fully opaque after scrolling past the carousel.
+    // ---------------------------------------------
+    const navbar = document.querySelector('.custom-navbar');
+    const heroHeight = document.querySelector('.full-height-carousel').offsetHeight;
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > heroHeight - 100) { // Check if scrolled past a threshold
+            navbar.style.backgroundColor = 'white'; // Fully opaque
+        } else {
+            navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)'; // Slightly transparent
+        }
+    });
+});
+
+
+
+
+
+
+
+
+
+/**Send back to laptop PRINTIVO**/
+
+/**HTML script starts**/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printivo Landing page</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="sidebar-menu">
+        <button id="close-btn">&times;</button>
+        <ul>
+            <li>Cost Calculator</li>
+            <li>Discover Stores</li>
+            <li>Track Orders</li>
+            <li class="menu-divider"></li>
+            <li>All Products</li>
+            <li>Best a Reseller</li>
+            <li>March Store</li>
+            <li>Mrketplace</li>
+            <li style="color: red;">Sign in</li>
+            <li>Create Account</li>
+        </ul>
+        <div class="sidebar-contact">
+            <p>Need help? Call:</p>
+            <p><b style="color: rgb(29,161,242);">+2347069000083</b></p>
+            <p><b style="color: rgb(29,161,242)">+2349035000505</b></p>
+        </div>
+    </div>
+    
+    <header>
+        <nav id="top-nav">
+            <button id="menu-btn" class="show-SS">&#9776;</button> 
+
+            <ul id="desktop-links">
+                <li class="hide-SS">Cost Calculator</li>
+                <li class="hide-SS">Discover Stores</li>
+                <li class="hide-SS">Track Orders</li>
+                <li id="need-help">
+                    <ul>
+                        <li>Need help? Call:</li>
+                        <li><b style="color: rgb(29,161,242);">+2347069000083</b> or <b style="color: rgb(29,161,242)">+2349035000505</b></li>
+                    </ul>
+                </li>
+            </ul>
+            <img src="./images/download.svg" alt="" id="WhatsApp-logo">
+             <span id="choose-country"><img src="./images/download (2).svg" alt=""><p style="display: inline; margin-left: 15px;">Nigeria</p></span>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <nav id="second-nav">
+             <img src="./images/Screenshot 2025-10-05 073036.png" height="50px" width="120px" alt="" style="margin-left:100px ;">
+
+            <ul id="secondary-desktop-links">
+                <li>All Products</li>
+                <li>Best a Reseller</li>
+                <li>March Store</li>
+                <li>Mrketplace</li>
+                <li style="color: red;">Sign in</li>
+                <li>Create Account</li>
+                <img src="./images/download (12).svg" alt="" height="25px" width="25px">
+            </ul>
+            <img src="" alt="">
+        </nav>
+
+        <div id="hero-parent-div">
+            <div id="info-text">
+                <p id="p1">Quality Prints</p>
+                <p id="p2">Shipped to your doorstep</p>
+                <br><br>
+                <p id="p3">What would you like to print today?</p>
+
+                <form action="">
+                    <input type="text" placeholder="     Search for Business cards, T-shirts, Mugs, e.t.c" id="search-bar">
+                </form>
+            </div>
+
+            <div>
+                <img src="./images/Card3_n9kqin.png" alt="image of a hand holding a card" height="310" width="430">
+            </div>
+        </div>
+    </section>
+
+    <div id="grid-title"><span><p style="font-size: 30px; font-family: 'Times New Roman', Times, serif;">Popular Products</p></span> <span><p style="font-weight: 700; color: rgb(215,127,129);">See All Products</p></span></div>
+
+    <section id="grid-parent-container" style="width:1200px;">
+        <div class="grid-items">
+            <img src="./images/1440201227_two-sided-business-cards-by-printivo.png" alt="">
+            <p style="font-weight: 640;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+        </div>
+
+         <div class="grid-items">
+            <img src="./images/1572522725_flyer-1sided.png" alt="">
+            <p style="font-weight: 640;">A5 flyers (Signle Sided)</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#25,800</b> per 100</p>
+            <button class="btn">Browse A5 flyers (S...</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1656003107_social-media--15.png" alt="">
+            <p style="font-weight: 640;">Round Stickers (3.5" Diameter)</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#17,000</b> per 100</p>
+            <button class="btn">Browse Round Sticke...</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1661456358_social-media--16.png" alt="">
+            <p style="font-weight: 640;">Simple Mugs</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#4,800</b> per 1</p>
+            <button class="btn">Browse Simple Mugs...</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1440201227_two-sided-business-cards-by-printivo.png" alt="">
+            <p style="font-weight: 640;">Postcards (A6)</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#22,300</b> per 50</p>
+            <button class="btn">Browse Postcards (A...</button>
+        </div><div class="grid-items">
+            <img src="./images/1446183154_big rollup banner.png" alt="">
+            <p style="font-weight: 640;">Roll Up Banners (Big Base)</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#65,500</b> per 1</p>
+            <button class="btn">Browse Roll Up Bann...</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1572259118_product-5-(1).png" alt="">
+            <p style="font-weight: 640;">A2 Posters</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#71,100</b> per 100</p>
+            <button class="btn">Browse A2 Posters</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1473167305_trifold-brochure-printing.png" alt="">
+            <p style="font-weight: 640;">Trifold Brochures</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#47,500</b> per 100</p>
+            <button class="btn">Browse Trifold Broc...</button>
+        </div><div class="grid-items">
+            <img src="./images/1456215784_12.png" alt="">
+            <p style="font-weight: 640;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+        </div><div class="grid-items">
+            <img src="./images/1485151940_White-tshirt.png" alt="">
+            <p style="font-weight: 640;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+        </div>
+        
+        <div class="grid-items">
+            <img src="./images/1572258123_product-3-(1).png" alt="">
+            <p style="font-weight: 640;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+        </div><div class="grid-items">
+            <img src="./images/1607424257_63f28e7a-da1d-4685-a297-964e186a2170.jpeg" alt="">
+            <p style="font-weight: 640;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+        </div>
+        
+             
+    </section>
+
+    <section id="popular-categories">
+        <div id="flex-title"><span><p style="font-size: 30px; font-family: 'Times New Roman', Times, serif;">Popular Categories</p></span> <span><p style="font-weight: 700; color: rgb(215,127,129);">See All Categories</p></span></div>
+
+        <div id="flex-container">
+            <div class="flex-items">
+            <img src="./images/1473159158_Christmas-card-for-this-wonderful-season.png" alt="">
+            <p style="font-weight: 640; padding-left: 15px;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ; padding-left: 15px;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ; padding-left: 15px;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+            </div>
+        
+            <div class="flex-items">
+            <img src="./images/1473165427_stickers.png" alt="">
+            <p style="font-weight: 640; padding-left: 15px;">Two-sided Business Cards</p>
+            <br>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ; padding-left: 15px;">STARTING AT</p>
+            <p style="font-weight: 500; font-size: 15px; color:rgb(112,128,149) ; padding-left: 15px;"><b style="color: black; font-size: 20px;" >#15,100</b> per 100</p>
+            <button class="btn">Browse Two-sided bu...</button>
+            </div>
+        </div>
+         
+    </section>
+
+    <div id="trust">
+        <p style="font-size: 30px; font-family: 'Times New Roman', Times, serif;">Nigeria's No. 1 online print shop</p>
+        <p style="font-weight: 700; color:rgb(80,102,131);">Our print services and solutions are trusted by these brands and <br> over 15,000 other businesses in Nigeria.</p>
+        <img src="./images/Group_61_h8vxko.png" alt="">
+    </div>
+
+    <div id="what-customers-say">
+        <br><br>
+        <span><p id="customer-say-heading" style="font-size: 30px; font-family: 'Times New Roman', Times, serif;">What Customers Say About Us</p></span>
+        <div id="customer-reviews">
+            <div>
+                <p>Amina Ebele @DeliciousAmina</p>
+                <p>I am now the unofficial @Printivo ambassador. What these guys just pulled to ensure I got my menu cards today is stunning!
+                </p>
+            </div>
+
+            <div>
+                <p>Oluwatosin @tosingirlfx</p>
+                <p>@Printivo delivered my mugs in 24hrs. Thank u so much! It's nice doing business with u. More to come.
+                </p>
+            </div>
+
+            <div>
+                <p>Oluwatosin @olgablark</p>
+                <p>These guys @Printivo are really awesome and affordable. Excellent customer service and delivery too. Thank you.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="count-on-us">
+        <p style="font-size: 30px; font-family: 'Times New Roman', Times, serif;">You can count on us for:</p>
+        <br>
+        
+        <div id="count-on-us-flex">
+            <div>
+                <div><img src="./images/download (8).svg" alt=""></div>
+                <br><br>
+                <div style="display: flex; flex-direction: column;">
+                    <p><b>Fast Turnaround Within Days</b></p>
+                    <p>Your order gets to you within 3-7 working days via DHL or our very own Printivo Direct.</p>
+                </div>
+            </div>
+            
+            <div>
+                <div><img src="./images/download (7).svg" alt=""></div>
+                <br>
+                <div style="display: flex; flex-direction: column;">
+                    <p><b>100% Top Quality</b></p>
+                    <p>Only the finest materials, machines and people will be involved in fulfilling your order.</p>
+                </div>
+            </div>
+            
+            <div>
+                <div><img src="./images/download (6).svg" alt=""></div>
+                <br>
+                <div style="display: flex; flex-direction: column;">
+                    <p><b>100% Top Quality</b></p>
+                    <p>Only the finest materials, machines and people will be involved in fulfilling your order.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div id="notice-for-work">
+        <p style="font-size: 30px; font-family: 'Times New Roman', Times, serif; margin-left:135px ; color:rgb(56,74,98);">Our amazing work got noticed by:</p>
+        <div id="work-notice-flex">
+            <div>
+                <img src="./images/download (4).svg" alt="">
+                <a href="">Read the article here</a>
+            </div>
+
+            <div>
+                <img src="./images/download (10).svg" alt="">
+                <a href="">Read the article here</a>
+            </div>
+
+            <div>
+                <img src="./images/Techpoint_Logo_ucyvgg.png" alt="">
+                <a href="">Read the article here</a>
+            </div>
+
+            <div>
+                <img src="./images/download (9).svg" alt="">
+                <a href="">Read the article here</a>
+            </div>
+
+            <div>
+                <img src="./images/download (4).svg" alt="">
+                <a href="">Read the article here</a>
+            </div> 
+        </div>
+    </div>
+
+    <section id="info">
+        <div>
+            <p><b style="color: rgb(236,232,217); font-size: 20px;">Printivo</b></p>
+            <br>
+            <p>About Us</p>
+            <p>Contact</p>
+            <p>Track Order</p>
+            <p>Printivo Promise</p>
+            <p>Printivo Blog</p>
+            <p>Career</p>
+        </div>
+
+        <div>
+            <p><b style="color: rgb(236,232,217);">Help and Information</b></p>
+            <br>
+            <p>Paper Quality</p>
+            <p>Privacy Policy</p>
+            <p>Terms and conditions</p>
+            <p>Font Licenses</p>
+            <p>Shipping and Delivery</p>
+        </div>
+
+        <div>
+            <p><b style="color: rgb(236,232,217);">Make Money</b></p>
+            <br>
+            <p>Refer a friend & earn N1,000</p>
+            <p>Become a Reseller</p>
+            <p>Sell your Designs</p>
+            <p>Merch Store</p>
+        </div>
+
+        <div>
+            <p><b style="color: rgb(236,232,217);">Follow Us</b></p>
+            <br>
+            <p>Accepted Payments</p>
+            <p>Delivery</p>
+        </div>
+    </section>
+    <div id="footer">
+        <center><p>Copyright &copy; 2023 printivo. All rights reserved.</p></center></div>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('sidebar-menu').classList.add('open');
+            // Optional: Prevent background scrolling when menu is open
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('close-btn').addEventListener('click', function() {
+            document.getElementById('sidebar-menu').classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    </script>
+</body>
+</html>
+/**HTML script ends**/
+
+
+/**CSS script starts**/
+/** Revised Printivo CSS script **/
+
+/* ---------------------------------------------------- */
+/* BASE STYLES - Mobile First (Up to ~767px) */
+/* ---------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* -------------------- SIDEBAR MENU STYLES -------------------- */
+
+#sidebar-menu {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    z-index: 1000; /* Must be on top of everything */
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    overflow-x: hidden;
+    transition: 0.3s;
+    transform: translateX(-250px); /* Initially hidden off-screen */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    padding-top: 60px;
+}
+
+#sidebar-menu.open {
+    transform: translateX(0); /* Slides into view */
+}
+
+#sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+#sidebar-menu li {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+#sidebar-menu li:hover {
+    background-color: #f7f6f4;
+}
+
+#close-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+}
+
+#menu-btn {
+    /* Hamburger icon for mobile */
+    display: block; 
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 15px; /* Spacing */
+    order: -1; /* Place it at the start of the flex container */
+}
+
+/* -------------------- HEADER -------------------- */
+
+header nav {
+    background-color: rgb(247, 246, 244);
+    display: flex;
+    margin: 0; 
+    padding: 10px 15px;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+/* Hide all desktop links by default (mobile first) */
+#desktop-links, #secondary-desktop-links, #need-help {
+    display: none;
+}
+
+
+#WhatsApp-logo {
+    margin: 0 10px;
+    height: 25px;
+    width: 25px;
+}
+
+#choose-country {
+    margin: 0;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* -------------------- HERO SECTION -------------------- */
+#hero {
+    padding: 20px 15px 0 15px; 
+    background-color: rgb(236, 232, 217);
+    margin: 0; 
+}
+
+#second-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Only show the logo on mobile */
+}
+
+#second-nav img:first-child {
+    margin-left: 0; 
+    height: 40px;
+    width: 100px;
+}
+
+#hero-parent-div {
+    display: flex;
+    flex-direction: column; 
+    margin: 50px 0;
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+}
+
+#p1 {
+    font-size: 32px; 
+    color: rgb(56, 74, 98);
+}
+
+#p2 {
+    font-size: 18px; 
+    font-weight: 600;
+    color: rgb(112, 128, 149);
+}
+
+#search-bar {
+    height: 50px; 
+    width: 100%;
+    max-width: 400px; 
+    border: none;
+    border-radius: 5px;
+    padding-left: 15px;
+}
+
+#hero-parent-div > div:last-child img {
+    height: auto;
+    width: 100%;
+    max-width: 300px; 
+}
+
+/* -------------------- PRODUCT GRID -------------------- */
+
+#grid-title, #flex-title {
+    display: flex;
+    margin: 20px 15px 15px 15px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#grid-title span p:first-child, #flex-title span p:first-child {
+    font-size: 24px;
+    font-family: serif; 
+}
+#grid-title span p:last-child, #flex-title span p:last-child {
+    font-weight: 700;
+    color: rgb(215, 127, 129);
+    font-size: 14px;
+}
+
+#grid-parent-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px;
+    width: 100%; 
+    margin: 0 auto 20px auto; 
+    padding: 0 10px;
+    background-color: rgb(252, 252, 252);
+} 
+
+.grid-items {
+    border: 1px solid #eee; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.grid-items img {
+    height: auto;
+    width: 100%; 
+    max-height: 150px;
+    object-fit: contain;
+}
+
+.btn { /* All buttons now use this class */
+    background-color: rgb(215, 127, 129);
+    border: none;
+    color: white;
+    padding: 8px;
+    border-radius: 3px;
+    margin-top: 10px;
+    font-size: 12px;
+    width: 90%;
+    cursor: pointer;
+}
+
+.grid-items p {
+    margin-left: 0;
+    padding: 0 5px;
+    font-size: 14px;
+}
+
+/* -------------------- POPULAR CATEGORIES -------------------- */
+
+#popular-categories {
+    padding: 0 15px; 
+}
+
+#flex-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+    justify-content: center;
+}
+
+.flex-items {
+    margin-left: 0;
+    border: 1px solid #eee;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: 48%; 
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* Other sections (trust, reviews, etc.) are already well-structured for mobile and will adjust */
+
+/* -------------------- FOOTER -------------------- */
+#info {
+    display: flex;
+    flex-direction: column; 
+    gap: 30px;
+    background-color: rgb(56, 74, 98);
+    color: white;
+    padding: 40px 15px;
+    line-height: 1.8;
+}
+
+
+/* ---------------------------------------------------- */
+/* DESKTOP STYLES (min-width: 768px and above) */
+/* ---------------------------------------------------- */
+
+@media (min-width: 768px) {
+    /* 1. Hide Hamburger/Sidebar and Show Desktop Nav */
+    #menu-btn {
+        display: none;
+    }
+    #desktop-links, #secondary-desktop-links, #need-help {
+        display: flex !important; /* Force desktop links to display */
+    }
+    
+    header nav ul {
+        display: flex;
+    }
+    .hide-SS {
+        display: list-item;
+    }
+
+    /* 2. Restore Desktop Layout */
+    header nav {
+        margin: 0px 2.5vw;
+        justify-content: flex-start; /* Adjust alignment when menu is gone */
+    }
+    #need-help {
+        padding-left: 220px;
+    }
+    #WhatsApp-logo {
+        margin-left: 100px;
+    }
+    #choose-country {
+        margin-left: 100px;
+    }
+    #second-nav {
+        justify-content: space-between;
+    }
+    #second-nav img:first-child {
+        margin-left: 100px;
+    }
+    #secondary-desktop-links {
+        margin-left: 450px;
+    }
+
+    #hero {
+        padding: 20px 40px 0px 40px;
+        margin: 0px 40px;
+    }
+    #hero-parent-div {
+        flex-direction: row;
+        margin: 100px 0px 100px 100px;
+        gap: 335px;
+        text-align: left;
+    }
+    #p1 {
+        font-size: 50px;
+    }
+    #p2 {
+        font-size: 25px;
+    }
+    #search-bar {
+        height: 80px;
+        width: 600px;
+        max-width: none;
+    }
+    #hero-parent-div > div:last-child img {
+        height: 310px;
+        width: 430px;
+    }
+
+    /* 3. Restore Desktop Grid/Flex */
+    #grid-parent-container {
+        grid-template-columns: repeat(4, 1fr); 
+        width: 1200px; 
+        margin: 0px 100px 20px 130px;
+        padding: 0;
+    }
+    .grid-items {
+        text-align: left;
+    }
+    .grid-items img {
+        height: 250px;
+        width: 320px;
+    }
+    .grid-items p {
+        margin-left: 15px;
+    }
+    .btn {
+        width: auto;
+    }
+    #grid-title {
+        margin: 0px 10px 15px 130px;
+        gap: 980px;
+    }
+    #flex-title {
+        gap: 920px;
+    }
+    #flex-container {
+        justify-content: flex-start;
+    }
+    .flex-items {
+        width: auto;
+    }
+    
+    /* 4. Restore Footer */
+    #info {
+        flex-direction: row;
+        gap: 200px;
+        padding: 70px 130px;
+    }
+}
+/**CSS script ends**/
+
+
+
+/**JavaScript**/
+ <script>
+    document.getElementById('menu-btn').addEventListener('click', function() {
+        // 'menu-btn' is the hamburger icon
+        document.getElementById('sidebar-menu').classList.add('open');
+        document.body.style.overflow = 'hidden'; // Prevents scrolling the main content
+    });
+
+    document.getElementById('close-btn').addEventListener('click', function() {
+        // 'close-btn' is the X icon inside the sidebar
+        document.getElementById('sidebar-menu').classList.remove('open');
+        document.body.style.overflow = ''; // Restore scrolling
+    });
+</script>
+ 
+       
+/**JavaScript ends**/
+
+/**SEND BACK to laptop PRINTIVO ENDS**/

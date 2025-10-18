@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>29's Ascent | Freshers' Guide: Your First Year Ascent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- General & Color Scheme --- */
+        :root {
+            --primary-color: #861a36; /* 29's Ascent Accent Red */
+            --secondary-color: #f8f9fa; /* Faint Grey */
+            --light-color: #ffffff;    /* White */
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color); /* Main color is white */
+            color: var(--dark-color);
+        }
+
+        h1, h2, h3, h4, .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navbar & Sidebar Styling --- */
+        .navbar-custom {
+            background-color: var(--light-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-link-custom {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--light-color) !important;
+            background-color: var(--primary-color);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Hidden by default */
+            width: 250px;
+            height: 100%;
+            background-color: var(--primary-color);
+            padding: 20px;
+            transition: left 0.3s;
+            z-index: 1050;
+        }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+        .sidebar a {
+            color: var(--light-color) !important;
+            padding: 10px 0;
+            display: block;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar .close-btn {
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        /* --- Section Styling & Hover Effects --- */
+        .bg-light-grey {
+            background-color: var(--secondary-color);
+        }
+
+        .card-custom {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(134, 26, 54, 0.2); /* Accent shadow on hover */
+        }
+        
+        /* Hero Section Specific */
+        #hero {
+            background-image: url('https://via.placeholder.com/1500x800/861a36/FFFFFF?text=Freshers+Welcome'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            padding: 100px 0;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+        #hero .container {
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for text */
+            padding: 40px;
+            border-radius: 10px;
+        }
+        #hero h1 {
+            color: var(--light-color) !important;
+            font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive font size */
+        }
+        #hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+        }
+
+        /* Tip Cards for sections */
+        .tip-card {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .tip-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-offset="50">
+
+    <nav id="main-nav" class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-primary">29's</span> Ascent 🌟
+            </a>
+            
+            <button class="navbar-toggler d-lg-none" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" onclick="toggleSidebar()">
+                <span class="fas fa-bars text-primary"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+            </div>
+
+             
+        </div>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></div>
+        <a href="#welcome" onclick="toggleSidebar()">Welcome Freshers</a>
+        <a href="#academics" onclick="toggleSidebar()">Academic Success</a>
+        <a href="#campus-life" onclick="toggleSidebar()">Campus & Social Life</a>
+        <a href="#well-being" onclick="toggleSidebar()">Health & Well-being</a>
+        <a href="#contact" onclick="toggleSidebar()">Get Support</a>
+    </div>
+    
+    <main class="pt-5 mt-5">
+
+        <header id="hero">
+            <div class="container text-center" data-aos="zoom-in" data-aos-easing="ease-out-back">
+                <p class="lead mb-2 fw-bold text-white">29's Ascent Presents</p>
+                <h1 class="fw-bold mb-3">Freshers' Guide: Your First Year Ascent.</h1>
+                <h2 class="h3 fw-light mb-4 text-white">Welcome to University! Let's make it extraordinary.</h2>
+                <p class="lead text-white-50 mb-4">
+                    Everything you need to navigate your first year, thrive academically, and build lasting memories.
+                </p>
+                <a href="#welcome" class="btn btn-primary btn-lg shadow-lg" style="background-color: var(--primary-color); border-color: var(--primary-color);">
+                    Explore Your Guide <i class="fas fa-arrow-alt-circle-right ms-2"></i>
+                </a>
+            </div>
+        </header>
+
+        <section id="welcome" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Welcome to University Life!</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                        <img src="./images/annie-spratt-QckxruozjRg-unsplash.jpg" class="img-fluid rounded shadow-lg" alt="University Campus">
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <p class="lead">
+                            Congratulations on gaining admission! Your first year at university is a thrilling new chapter filled with independence, learning, and growth. It's also a time of significant adjustment, and it's perfectly normal to feel a mix of excitement and apprehension.
+                        </p>
+                        <p>
+                            **29's Ascent** is here to ensure your transition is smooth and successful. This guide will equip you with essential tips and resources to excel academically, build a vibrant social life, and prioritize your well-being. Embrace the challenge, seize every opportunity, and get ready for an unforgettable journey!
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-user-graduate text-primary me-2"></i> Navigate new academic demands.</li>
+                            <li class="mb-2"><i class="fas fa-users text-primary me-2"></i> Build your social circle and community.</li>
+                            <li class="mb-2"><i class="fas fa-heartbeat text-primary me-2"></i> Maintain your physical and mental health.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="academics" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Excelling Academically: Your Study Blueprint 📚</h2>
+                <p class="text-center mb-5 lead">University academics are different. Adapt, plan, and conquer your courses!</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h4 class="text-primary mb-3">Mastering Your Studies:</h4>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-calendar-alt me-2 text-primary"></i> Create a Study Schedule</h5>
+                            <p>Allocate dedicated time slots for each course. Consistency is key. Don't cram; space out your learning.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-book-open me-2 text-primary"></i> Attend All Lectures & Practicals</h5>
+                            <p>Beyond attendance, actively listen, take notes, and ask questions. Lecturers often drop hints about exams.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-chalkboard-teacher me-2 text-primary"></i> Utilize Academic Support</h5>
+                            <p>Visit your departmental academic advisors, attend tutorials, and use the library's resources. Don't struggle alone!</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-brain me-2 text-primary"></i> Effective Note-Taking</h5>
+                            <p>Experiment with methods like Cornell, mind-mapping, or digital notes. Find what helps you retain information best.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <h4 class="text-primary mb-3">Navigating Coursework:</h4>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-file-invoice fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Understand Your Course Outline</h5>
+                            <p class="card-text">Every course has a syllabus. Know the topics, grading criteria, and assignment deadlines from day one.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-users-class fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Form Study Groups</h5>
+                            <p class="card-text">Collaborate with motivated classmates. Explaining concepts to others is a powerful way to solidify your own understanding.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-laptop-code fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Leverage Online Resources</h5>
+                            <p class="card-text">Beyond lecture notes, use platforms like YouTube, Khan Academy, Coursera, or research papers for deeper understanding.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="campus-life" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Campus & Social Life: Building your World 🌍</h2>
+                <p class="text-center mb-5 lead">Your university experience is more than just lectures; it includes community! we are a loving, vibrant and saintly community</p>
+
+                <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-people-arrows fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Networking & Friendships</h4>
+                            <p class="card-text">Be open to meeting new people. Your flatmates, and departmental mates can become helpful friends and and an crucial support system.</p>
+                            <p>Ensure that when making friends your closest friends are born again christians because this is very crucial a person who is not born again WILL INFLUENCE YOU TOWARD THE NEGATIVE SIDE AND TOWARDS THE WAY OF HELL</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Attending a tutorial</h4>
+                            <p class="card-text"> Attending a tutorial helps you to understand what you are being taught in lectures better. You have access to high quality tutorial that is totally free. </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-balance-scale fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Balance is Key</h4>
+                            <p class="card-text">Find a healthy balance between academics, spiritual life, personal career development and social activities. No aspect of your life to should negatively affect the other.</p>
+                            <p>Avoid engaging in time wasting activities and activities that will not add substantial value to your life and future.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-warning fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Things to avoid:</h4>
+                            <dd class="card-text"> 
+                                <dt>Avoid scammers</dt>
+                                <dd>Avoid getting scammed, someone may come to you and tell you that you should give them your money and they will help you to do something or make a payment, those people <b>may be scammers</b> they may even tell you that a payment should be made to them. Stay away from scammers. Tell a  trusted member of the church (not just any member, a TRUSTED MEMBER of the church) before making a payment or a taking any important action, no matter how small to avoid falling into the hands of a scammer or paying money for a payment that does not exist!!!  <b>NOTE:</b> ALL MAJOR PAYMENTS ARE TO BE MADE ON THE SCHOOL PORTAL. It is only some small small payment for things like study manuals and some small small things that payments may not be made on the LAUTECH admission portal and later on as you coninue in your journey in LAUTECH you will have a STUDENT PORTAL. A student portal is different from the admissioni portal that you are using right now. You will have a student portal later on.</dd> 
+
+                                <dt>Keep your phones, laptops and devices safe</dt>
+                                <dd>Enure you keep your phones, laptops and devices safe. Things life phones, power banks and more <b>get STOLEN almost everyday here in LAUTECH.</b> Be careful with you belonging when charging as well.</dd>
+                            
+                                <dt>Stay safe avoid fornication and entering the room of the opposite gender:</dt>
+                                <dd>This may look like something obvious tht everyone is supposed to know, but the truth is that we still need to emphasize this. You will see ladies entering men's rooms and you will see men entering ladies rooms in your hostels, <b>DONT TRY IT OOOO.</b> The consequences can result in a destroyed destiny. Some people believe that they can do that and nothing will happen, <b>DONT COPY THEM OOOOOOOO!!!!!!!!!!</b></dd>
+
+                                <dt>Avoid late night walks</dt>
+                                <dd>Avoid walking late into the night. Avoid going to night class at a time that is too late and avoid leaving night class when it is already too late in the night. Avoid giving someone of the opposite gender personal tutorial in a place that closed environment or in a secretive location or in a dark place during "night class" or in a isolated place during "night class". </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-certificate fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">You can make a first Class. YES, YOU!!!:</h4>
+                            <p class="card-text"> You come out with a first class CGPA, it is something very possible, but it requires commitment, persistence and the willingness the make the necessary sacrifice.  Attending a tutorial helps you to understand what you are being taught in lectures better. You have access to high quality tutorial that is totally free. The tutorial is called Icon of Excellence. You can ask anyone in 200 level and above on how to join the ICON OF EXCELLENCE TUTORIAL for free. FOr you to graduate with a first class, the journey starts now. 100 level is the BEST place to build you CGPA because as you progress to 200 level and beyond, the percentage increase of your CGPA is relatively small. But now you can lay a good foundation for your CGPA when you still have a clean slate.  </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Time management is key</h4>
+                            <p class="card-text"> Ensure that you manage your time well, time management is one of the key factors to success.</p>
+                            
+                            <div class="card card-custom p-3">
+                                <i class="fas fa-pray fa-3x text-primary mb-3"></i>
+                                <h4 class="card-title">Your spiritual welfare</h4>
+                                <p class="card-text">  Your spiritual life is key to every aspect ot your life. Have you accepted Jesus as your personal Lord and saviour? If you haven't done so, so that today.</p>
+                                <a href="accept-christ.html">I want to accept give my life to Jesus Christ today</a>
+                                 <ul>
+                                    <li>Ensure you have a consistent prayer life in which you spend quality time with God everyday</li>
+                                    <li>Ensure you spend quality time to study the Bible everyday.</li>
+                                    <li>Attend Church services and programmes regularly.</li>
+                                    <li>You can be joining the class '29 level prayer for now until you class '30 members start the level prayer for your level as well. It hold every Friday at OLD MOTION GROUND (Close to LAUTECH main gate, inside LAUTECH | When you enter LAUTECH main gate, on you right, you will see a large car parking space and trees surround it, we hold the pryer uder the trees usually by are 1:00 PM to 2:30 PM but ask froma 200 level student for the confirmation of the time for that perticular day) </li>
+                                 </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- <div class="col-12 mt-5 text-center" data-aos="fade-up">
+                        <h4 class="text-primary mb-3">Exploring Campus Resources</h4>
+                        <p class="lead">Familiarize yourself with crucial campus services:</p>
+                        <div class="row justify-content-center">
+                            <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="100"><span class="badge bg-primary fs-5 p-2 card-custom">Library & IT Support</span></div>
+                            <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="200"><span class="badge bg-primary fs-5 p-2 card-custom">Student Affairs</span></div>
+                            <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="300"><span class="badge bg-primary fs-5 p-2 card-custom">Health Services</span></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="well-being" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Your Well-being Matters: Mind, Body, Spirit 🧘‍♀️</h2>
+                <p class="text-center mb-5 lead">Prioritizing your health is fundamental to a successful university experience.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h4 class="text-primary mb-3">Mental Health Matters:</h4>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-lightbulb me-2 text-primary"></i> Manage Stress & Anxiety</h5>
+                            <p>University can be overwhelming. Learn stress-reduction techniques like mindfulness, meditation, or simple breathing exercises.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-hand-holding-heart me-2 text-primary"></i> Seek Support When Needed</h5>
+                            <p>We are a loving family, reach out to someone when you are in need of help. You can reach out to a trusted senior, student leader or one of our adult leaders. We are always happy to help.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-moon me-2 text-primary"></i> Prioritize Sleep</h5>
+                            <p>Adequate rest is crucial for cognitive function, mood, and overall health. Aim for 7-9 hours of quality sleep.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <h4 class="text-primary mb-3">Physical Health & Safety:</h4>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-apple-alt fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Eat Healthy & Stay Hydrated</h5>
+                            <p class="card-text">Make conscious food choices. Avoid excessive junk food and drink plenty of water to maintain energy levels.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-running fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Stay Active</h5>
+                            <p class="card-text">Engage in regular physical activity. Use the gym, join a sports team, or simply take walks around campus.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-user-shield fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Personal Safety</h5>
+                            <p class="card-text">Be aware of your surroundings, avoid walking alone at night, and always inform someone of your whereabouts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section id="contact" class="py-5 text-center bg-white">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">Need More Support? We're Here!</h2>
+                <p class="lead mb-4">The **29's Ascent** team is dedicated to your success. Reach out with any questions or for further guidance.</p>
+                <form class="row justify-content-center g-3">
+                    <div class="col-md-5 mb-3">
+                        <input type="text" class="form-control form-control-lg" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <input type="email" class="form-control form-control-lg" placeholder="Your University Email" required>
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control form-control-lg" rows="5" placeholder="Your message or question..." required></textarea>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-lg w-50" style="background-color: var(--primary-color); color: var(--light-color);">
+                            Send Message <i class="fas fa-paper-plane ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section> -->
+
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="m-0">&copy; 2025 **29's Ascent**. All Rights Reserved. | Empowering Your University Journey.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="bootstrap.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,      // animations will take 1 second
+            once: false,         // animations will happen every time you scroll up/down
+            mirror: true,        // enables re-animating elements when scrolling back up
+            easing: 'ease-in-out', // smooth animation timing
+        });
+
+        // Toggle Sidebar Function for Mobile Menu
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside (on the main content) - optional enhancement
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('.navbar-toggler');
+            
+            // Check if the sidebar is open and the click is outside the sidebar AND not on the toggle button
+            if (sidebar.classList.contains('show') && !sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                toggleSidebar();
+            }
+        });
+
+        // Optional: Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

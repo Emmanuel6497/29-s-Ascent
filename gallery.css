@@ -1,0 +1,342 @@
+ /* Color Palette & Variables */
+:root {
+    --white: #ffffff;
+    --light-grey: #f5f5f5;
+    --faint-grey: #e9ecef; /* Slightly darker light grey for sections */
+    --custom-color: #861a36; /* The specified rich color */
+    --custom-color-dark: #6a152a; 
+    --border-radius: 10px;
+}
+
+/* General Styling */
+body {
+    background-color: var(--light-grey);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+}
+
+#new-friends{
+    height: 550px;
+}
+
+#next-level{
+    height: 500px;
+}
+
+#progress{
+    height: 250px;
+}
+
+.text-custom-color {
+    color: var(--custom-color) !important;
+}
+
+.text-custom-color-dark {
+    color: var(--custom-color-dark) !important;
+}
+
+.bg-custom-dark {
+    background-color: var(--custom-color);
+}
+
+.menu-icon-btn {
+    color: var(--custom-color);
+    border: none;
+    font-size: 1.5rem;
+}
+
+.border-custom-color {
+    border-color: var(--custom-color) !important;
+}
+
+/* --- Navigation & Sidebar Styles --- */
+.nav-hover-effect {
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-hover-effect:hover {
+    color: var(--custom-color) !important;
+}
+.nav-hover-effect::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: var(--custom-color);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+.nav-hover-effect:hover::after {
+    width: 80%;
+}
+.sidebar-link {
+    transition: background-color 0.3s ease;
+}
+.sidebar-link:hover {
+    background-color: var(--custom-color-dark);
+    border-radius: 5px;
+}
+
+/* --- Gallery Section Styles --- */
+
+.collage-section {
+    background-color: var(--faint-grey);
+    margin-bottom: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 1400px; /* Limit overall width for huge screens */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3rem; /* Generous padding */
+}
+
+/* Base Grid for Collages */
+.collage-grid {
+    display: grid;
+    gap: 15px;
+    grid-auto-rows: minmax(150px, auto); /* Flexible row height */
+    overflow: hidden; /* Important for clean collage edges */
+}
+
+/* --- Specific Collage Patterns (Desktop-first) --- */
+
+/* Collage Grid 1: Emphasis on a large central image */
+.collage-grid-1 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px; /* Tweak base row height for this pattern */
+}
+.collage-grid-1 .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; } /* Large left */
+.collage-grid-1 .g-item:nth-child(2) { grid-column: span 1; grid-row: span 2; } /* Tall right */
+.collage-grid-1 .g-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-1 .g-item:nth-child(4) { grid-column: span 2; grid-row: span 1; } /* Wide bottom */
+.collage-grid-1 .g-item:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-1 .g-item:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+
+/* Collage Grid 2: Mixed sizes, more dynamic flow */
+.collage-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 180px;
+}
+.collage-grid-2 .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+.collage-grid-2 .g-item:nth-child(2) { grid-column: span 1; grid-row: span 2; }
+.collage-grid-2 .g-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-2 .g-item:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+.collage-grid-2 .g-item:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+
+/* Collage Grid 3: More balanced, less dramatic spans */
+.collage-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 220px;
+}
+.collage-grid-3 .g-item:nth-child(1) { grid-column: span 1; grid-row: span 2; }
+.collage-grid-3 .g-item:nth-child(2) { grid-column: span 2; grid-row: span 1; }
+.collage-grid-3 .g-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-3 .g-item:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-3 .g-item:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+.collage-grid-3 .g-item:nth-child(6) { grid-column: span 1; grid-row: span 2; }
+
+/* --- Image Item Base Styling (Unified Shape) --- */
+.g-item {
+    background-color: var(--white);
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.g-item:hover {
+    box-shadow: 0 6px 15px rgba(134, 26, 54, 0.3); /* Custom color shadow on hover */
+    transform: translateY(-3px); /* Subtle lift */
+}
+
+.g-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease; /* For hover zoom */
+}
+
+.g-item:hover img {
+    transform: scale(1.05); /* Slight zoom on image itself */
+}
+
+/* Caption Style */
+.g-item-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(134, 26, 54, 0.9), rgba(134, 26, 54, 0.0));
+    color: var(--white);
+    padding: 15px 10px 5px 10px; /* More padding at bottom */
+    font-size: 0.85rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%); /* Start hidden below */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none; /* Allow clicks to pass through */
+}
+
+.g-item:hover .g-item-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Enlarged Image Overlay (Modal-like) --- */
+.enlarged-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dark, semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; /* Above Bootstrap modals */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: pointer; /* Indicate it's clickable to close */
+}
+
+.enlarged-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.enlarged-content {
+    background: var(--white);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    cursor: auto; /* Reset cursor for content */
+}
+
+.enlarged-overlay.show .enlarged-content {
+    transform: scale(1);
+}
+
+#enlarged-image {
+    max-width: 100%;
+    max-height: 75vh; /* Allow space for caption */
+    display: block;
+    border-radius: var(--border-radius);
+    object-fit: contain; /* Ensure full image is visible */
+}
+
+.enlarged-caption {
+    color: #333;
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 0;
+    padding: 5px 0;
+}
+
+
+/* --- Video Section Styles --- */
+.video-card {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15)!important;
+}
+
+/* --- Mobile Responsiveness Adjustments --- */
+@media (max-width: 991.98px) {
+    #navbarNav {
+        display: none !important;
+    }
+    .collage-section {
+        padding: 20px 10px;
+    }
+    /* Simplify collage grids for small screens */
+    .collage-grid {
+        grid-template-columns: repeat(2, 1fr); /* Two columns */
+        grid-auto-rows: 150px; /* Smaller base height */
+    }
+    /* Reset all custom spans on small screens to ensure responsiveness */
+    .collage-grid > .g-item {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+    .collage-grid-1 .g-item:nth-child(1),
+    .collage-grid-1 .g-item:nth-child(2),
+    .collage-grid-2 .g-item:nth-child(1),
+    .collage-grid-2 .g-item:nth-child(2),
+    .collage-grid-2 .g-item:nth-child(4),
+    .collage-grid-3 .g-item:nth-child(1),
+    .collage-grid-3 .g-item:nth-child(2),
+    .collage-grid-3 .g-item:nth-child(6) {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+
+    .collage-section h3 {
+        font-size: 1.8rem;
+    }
+    .enlarged-content {
+        padding: 10px;
+    }
+    .enlarged-caption {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- Scroll Animations (AOS-like) --- */
+/* Initial hidden state */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* Visible state */
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific Animations (applied with visible class) */
+.fade-in-up {
+    transform: translateY(40px);
+}
+.fade-in-down {
+    transform: translateY(-40px);
+}
+.fade-in-left {
+    transform: translateX(-50px);
+}
+.fade-in-right {
+    transform: translateX(50px);
+}
+/* When visible, these reset to original position */
+.fade-in-up.visible,
+.fade-in-down.visible,
+.fade-in-left.visible,
+.fade-in-right.visible {
+    transform: translate(0);
+}
+
+#nav-li{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}

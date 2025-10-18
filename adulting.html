@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>29's Ascent | Adulting 101: Navigating Life After Uni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    
+    <style>
+        /* --- General & Color Scheme --- */
+        :root {
+            --primary-color: #861a36; /* 29's Ascent Accent Red */
+            --secondary-color: #f8f9fa; /* Faint Grey */
+            --light-color: #ffffff;    /* White */
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color); /* Main color is white */
+            color: var(--dark-color);
+        }
+
+        h1, h2, h3, h4, .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navbar & Sidebar Styling --- */
+        .navbar-custom {
+            background-color: var(--light-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-link-custom {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--light-color) !important;
+            background-color: var(--primary-color);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Hidden by default */
+            width: 250px;
+            height: 100%;
+            background-color: var(--primary-color);
+            padding: 20px;
+            transition: left 0.3s;
+            z-index: 1050;
+        }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+        .sidebar a {
+            color: var(--light-color) !important;
+            padding: 10px 0;
+            display: block;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar .close-btn {
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        /* --- Section Styling & Hover Effects --- */
+        .bg-light-grey {
+            background-color: var(--secondary-color);
+        }
+
+        .card-custom {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(134, 26, 54, 0.2); /* Accent shadow on hover */
+        }
+        
+        /* Specific styling for tips/steps */
+        .tip-card {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-offset="50">
+
+    <nav id="main-nav" class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-primary">29's</span> Ascent 🎓| Adulting
+            </a>
+            
+            <button class="navbar-toggler d-lg-none" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" onclick="toggleSidebar()">
+                <span class="fas fa-bars text-primary"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
+                <!-- <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#overview">Adulting Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#public-speaking">Public Speaking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#life-planning">Life Planning</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom btn btn-outline-primary ms-lg-3" href="#contact">Contact</a>
+                    </li>
+                </ul> -->
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></div>
+          <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+    </div>
+    
+    <main class="pt-5 mt-5">
+
+        <header id="hero" class="py-5 text-center bg-light-grey">
+            <div class="container" data-aos="fade-up">
+                <h1 class="display-4 fw-bold mb-3">Adulting 101: Your Essential Guide.</h1>
+                <p class="lead text-dark-50 mb-4">
+                    From **29's Ascent**: Equipping university students with the life skills they need to thrive beyond graduation. Conquer the real world with confidence.
+                </p>
+                <a href="#overview" class="btn btn-primary btn-lg shadow-sm" style="background-color: var(--primary-color); border-color: var(--primary-color);">
+                    Start Your Journey <i class="fas fa-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </header>
+
+        <section id="overview" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">The Essentials of Adulting</h2>
+                <p class="text-center mb-5 lead">Beyond academics, these are the skills that define success and independence.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Basic Cooking & Nutrition</h4>
+                            <p class="card-text">Ditch the instant noodles! Learn to prepare simple, healthy meals that save money and improve your well-being. A balanced diet boosts focus and energy.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-clipboard-list fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Time Management & Productivity</h4>
+                            <p class="card-text">Mastering schedules, prioritizing tasks, and avoiding procrastination. Tools like calendars, to-do lists, and the Pomodoro Technique are your best friends.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-wrench fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Basic Home/Car Maintenance</h4>
+                            <p class="card-text">From changing a lightbulb to checking tire pressure, understanding simple repairs saves money and builds independence. Don't be helpless!</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-right" data-aos-delay="400">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-handshake fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Networking & Professional Etiquette</h4>
+                            <p class="card-text">How to introduce yourself, maintain eye contact, follow up after events, and present yourself professionally both online and offline. Your network is your net worth.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Effective Communication</h4>
+                            <p class="card-text">Crafting clear emails, engaging in active listening, and expressing your thoughts concisely are vital for academic, professional, and personal success.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-left" data-aos-delay="600">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Continuous Learning</h4>
+                            <p class="card-text">The world evolves rapidly. Cultivate a habit of lifelong learning through online courses, books, and staying updated in your field to remain relevant.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="public-speaking" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Mastering Public Speaking: Your Voice, Your Impact 🗣️</h2>
+                <p class="text-center mb-5 lead">From presentations to pitches, confidently commanding an audience is a superpower.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-7" data-aos="fade-right">
+                        <h4 class="text-primary mb-3">Why Public Speaking is Non-Negotiable:</h4>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-bullhorn me-2 text-primary"></i> Career Advancement</h5>
+                            <p>Leaders communicate effectively. Whether it's presenting project updates, pitching ideas, or leading meetings, strong speaking skills set you apart in any career path.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-lightbulb me-2 text-primary"></i> Influence & Persuasion</h5>
+                            <p>The ability to articulate your ideas clearly and persuasively allows you to influence decisions, gain support for your initiatives, and motivate others.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-handshake me-2 text-primary"></i> Networking & Relationships</h5>
+                            <p>Confidence in speaking helps you engage in meaningful conversations, make impactful introductions, and build stronger professional and personal connections.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-star me-2 text-primary"></i> Personal Growth</h5>
+                            <p>Overcoming the fear of public speaking builds immense self-confidence, improves critical thinking, and enhances your ability to express complex thoughts simply.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-5" data-aos="fade-left">
+                        <h4 class="text-primary mb-3">Key Tips for Confident Delivery:</h4>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-list-ul fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Structure Your Speech</h5>
+                            <p class="card-text">Start with a hook, present 2-3 main points with supporting evidence, and end with a strong conclusion and call to action.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-microphone fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Practice, Practice, Practice</h5>
+                            <p class="card-text">Rehearse out loud. Record yourself. Practice in front of a mirror or trusted friends. Familiarity reduces anxiety.</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-eye fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Engage Your Audience</h5>
+                            <p class="card-text">Use eye contact, varied vocal tone, gestures, and interactive questions to keep listeners hooked. Tell stories!</p>
+                        </div>
+                        <div class="card card-custom p-3 mb-3">
+                            <i class="fas fa-pause fa-2x text-primary mb-2"></i>
+                            <h5 class="card-title">Embrace Pauses</h5>
+                            <p class="card-text">Pauses are powerful. They allow your audience to digest information and make you sound thoughtful and in control, rather than rushed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="life-planning" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Strategic Life Planning: Charting Your Course 🗺️</h2>
+                <p class="text-center mb-5 lead">Don't just drift – design your life, career, and future with purpose.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h4 class="text-primary mb-3">Phase 1: Self-Reflection & Vision</h4>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-question-circle me-2 text-primary"></i> Understand Your Values & Strengths</h5>
+                            <p>What truly matters to you? What are you naturally good at? Aligning your life goals with your core values leads to greater fulfillment.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-binoculars me-2 text-primary"></i> Envision Your Future Self (1, 5, 10 Years)</h5>
+                            <p>Where do you want to be? What kind of person? What impact do you want to have? A clear vision provides direction and motivation.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-balance-scale me-2 text-primary"></i> Define Your Life Pillars</h5>
+                            <p>Identify key areas like career, relationships, health, personal growth, and financial well-being. How do you want each to look?</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <h4 class="text-primary mb-3">Phase 2: Goal Setting & Action</h4>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-bullseye me-2 text-primary"></i> Set SMART Goals</h5>
+                            <p>**S**pecific, **M**easurable, **A**chievable, **R**elevant, **T**ime-bound. Break down big visions into actionable steps.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-route me-2 text-primary"></i> Create a Flexible Roadmap</h5>
+                            <p>Outline the steps, resources needed, and potential obstacles for each goal. Life happens, so be prepared to adapt your plan.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h5><i class="fas fa-calendar-check me-2 text-primary"></i> Implement & Review Regularly</h5>
+                            <p>Take consistent action. Schedule weekly/monthly reviews to track progress, celebrate small wins, and adjust your plan as needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section id="contact" class="py-5 text-center bg-light-grey">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">Ready to Own Your Adult Life?</h2>
+                <p class="lead mb-4">Join the **29's Ascent** community for more practical guides, workshops, and mentorship to conquer adulting.</p>
+                <form class="row justify-content-center">
+                    <div class="col-md-5 mb-3">
+                        <input type="email" class="form-control form-control-lg" placeholder="Enter Your University Email" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button type="submit" class="btn btn-lg w-100" style="background-color: var(--primary-color); color: var(--light-color);">
+                            Join Now!
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section> -->
+
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="m-0">&copy; 2025 **29's Ascent**. All Rights Reserved. | Guiding Students to a Confident Future.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="bootstrap.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,      // animations will take 1 second
+            once: true,          // animation only happens once
+            mirror: false,       // whether elements should animate out while scrolling past them
+        });
+
+        // Toggle Sidebar Function for Mobile Menu
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside (on the main content) - optional enhancement
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('.navbar-toggler');
+            
+            // Check if the sidebar is open and the click is outside the sidebar AND not on the toggle button
+            if (sidebar.classList.contains('show') && !sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                toggleSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

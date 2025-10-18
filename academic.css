@@ -1,0 +1,178 @@
+/* Color Palette */
+:root {
+    --primary-white: #ffffff;
+    --secondary-color: #861a36; /* The specified rich color */
+    --faint-grey: #f8f9fa; /* Lighter than Bootstrap's light */
+    --dark-color: #5d1222; /* A darker shade for contrast */
+}
+
+/* Base Styles */
+body {
+    background-color: var(--primary-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Special Color Class */
+.special-color {
+    color: var(--secondary-color) !important;
+}
+
+.special-color-dark {
+    color: var(--dark-color) !important;
+}
+
+.btn-custom-color {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--primary-white);
+    transition: all 0.3s ease;
+}
+
+.btn-custom-color:hover {
+    background-color: var(--dark-color);
+    border-color: var(--dark-color);
+    color: var(--primary-white);
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.custom-bg-card {
+    background-color: var(--secondary-color);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* Header Styling */
+#main-navbar {
+    background-color: var(--primary-white);
+    border-bottom: 3px solid var(--faint-grey);
+}
+
+.nav-link {
+    color: #333;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+/* Navbar Link Hover Effect */
+.nav-hover-effect {
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.nav-hover-effect::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: var(--secondary-color);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-hover-effect:hover {
+    color: var(--secondary-color);
+}
+
+.nav-hover-effect:hover::after {
+    width: 100%;
+}
+
+/* Section Backgrounds */
+.bg-light-grey {
+    background-color: var(--faint-grey) !important;
+}
+
+/* Card Hover Effects */
+.news-card, .countdown-card {
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--faint-grey);
+}
+
+.hover-shadow-lg:hover {
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+    transform: translateY(-5px);
+}
+
+.hover-scale:hover {
+    transform: scale(1.03);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+/* Countdown Display Styling */
+.countdown-display {
+    color: var(--secondary-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyframe Animations for Hover */
+@keyframes vibrate {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.hover-vibrate:hover {
+    animation: vibrate 0.5s linear infinite;
+}
+
+/* --- Scroll Animations (AOS-like) --- */
+
+/* Initial hidden state */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* Visible state */
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific Animations */
+.fade-in-up {
+    transform: translateY(40px);
+}
+.fade-in-down {
+    transform: translateY(-40px);
+}
+.fade-in-left {
+    transform: translateX(-50px);
+}
+.fade-in-right {
+    transform: translateX(50px);
+}
+.zoom-in {
+    transform: scale(0.8);
+}
+
+.fade-in-up.visible,
+.fade-in-down.visible,
+.fade-in-left.visible,
+.fade-in-right.visible,
+.zoom-in.visible {
+    transform: translate(0) scale(1);
+}
+.fade-in.visible {
+    opacity: 1;
+}
+
+/* Mobile-Specific Adjustments (though Bootstrap handles most of it) */
+@media (max-width: 991.98px) {
+    /* Ensure the main content has enough padding when the fixed header is present */
+    main {
+        padding-top: 70px !important;
+    }
+}

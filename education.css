@@ -1,0 +1,116 @@
+:root {
+            --color-primary-accent: #861a36; /* Deep Maroon/Burgundy */
+            --color-light-grey: #f8f8f8;    /* Faint Grey */
+            --color-white: #ffffff;
+            --color-text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text-dark);
+            line-height: 1.7;
+            background-color: var(--color-white);
+        }
+
+        /* Custom Navigation Styling */
+        .navbar-custom {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--color-primary-accent) !important;
+            font-size: 1.8rem;
+        }
+        .nav-link {
+            color: var(--color-text-dark) !important;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--color-primary-accent) !important;
+        }
+
+        /* Custom Accent Button */
+        .btn-accent {
+            background-color: var(--color-primary-accent);
+            color: var(--color-white);
+            border: 1px solid var(--color-primary-accent);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-accent:hover {
+            background-color: #64152a; /* Darker shade on hover */
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--color-light-grey);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            color: var(--color-primary-accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Section Headings and Padding */
+        .section-padding {
+            padding: 60px 0;
+        }
+        h2 {
+            color: var(--color-primary-accent);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h3 {
+            color: var(--color-primary-accent);
+            font-weight: 600;
+        }
+
+        /* Pathway Cards */
+        .pathway-card {
+            background-color: var(--color-white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--color-primary-accent);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .pathway-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Scholarship/Competition Lists */
+        .scholarship-item, .resource-item {
+            background-color: var(--color-white);
+            padding: 20px;
+            border-left: 5px solid var(--color-primary-accent);
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .scholarship-link, .resource-link {
+            color: var(--color-primary-accent);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .scholarship-link:hover, .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer-custom {
+            background-color: var(--color-primary-accent);
+            color: var(--color-white);
+            padding: 40px 0 20px 0;
+        }
+        .footer-custom a, .footer-custom p {
+            color: var(--color-white);
+        }

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>29's Ascent | Financial Literacy for Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap.css">
+    
+    <style>
+        /* --- General & Color Scheme --- */
+        :root {
+            --primary-color: #861a36; /* 29's Ascent Accent Red */
+            --secondary-color: #f8f9fa; /* Faint Grey */
+            --light-color: #ffffff;    /* White */
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color); /* Main color is white */
+            color: var(--dark-color);
+        }
+
+        h1, h2, h3, h4, .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navbar & Sidebar Styling --- */
+        .navbar-custom {
+            background-color: var(--light-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-link-custom {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--light-color) !important;
+            background-color: var(--primary-color);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Hidden by default */
+            width: 250px;
+            height: 100%;
+            background-color: var(--primary-color);
+            padding: 20px;
+            transition: left 0.3s;
+            z-index: 1050;
+        }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+        .sidebar a {
+            color: var(--light-color) !important;
+            padding: 10px 0;
+            display: block;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar .close-btn {
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        /* --- Section Styling & Hover Effects --- */
+        .bg-light-grey {
+            background-color: var(--secondary-color);
+        }
+
+        .card-custom {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(134, 26, 54, 0.2); /* Accent shadow on hover */
+        }
+        
+        /* Specific styling for success story cards */
+        .success-card {
+            background-color: var(--light-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .success-card img {
+            height: 200px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* Economic Section - Hover for terms */
+        .economic-term {
+            font-weight: 600;
+            color: var(--dark-color);
+            border-bottom: 2px dashed var(--primary-color);
+            cursor: help;
+        }
+        
+        .economic-term:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-offset="50">
+
+    <nav id="main-nav" class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-primary">29's</span> Ascent | Financial Literacy 🚀
+            </a>
+            
+            <button class="navbar-toggler d-lg-none" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" onclick="toggleSidebar()">
+                <span class="fas fa-bars text-primary"></span>
+            </button>
+
+            <!-- <div class="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#economics">Economics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#business">Start Business</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#success">Success Stories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom btn btn-outline-primary ms-lg-3" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div> -->
+
+
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></div>
+          <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                     
+                </ul>
+    </div>
+    
+    <main class="pt-5 mt-5">
+
+        <header id="hero" class="py-5 text-center bg-light-grey">
+            <div class="container" data-aos="fade-up">
+                <h1 class="display-4 fw-bold mb-3">Your Journey to Financial Mastery Starts Here.</h1>
+                <p class="lead text-dark-50 mb-4">
+                    The ultimate guide from **29's Ascent**—empowering university students with real-world money knowledge. Don't just graduate; graduate wealthy.
+                </p>
+                <a href="#overview" class="btn btn-primary btn-lg shadow-sm" style="background-color: var(--primary-color); border-color: var(--primary-color);">
+                    Explore Topics <i class="fas fa-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </header>
+
+        <section id="overview" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Financial Literacy Overview</h2>
+                <p class="text-center mb-5 lead">Master the basics that your university courses don't teach you.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-wallet fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Zero-Based Budgeting</h4>
+                            <p class="card-text">Every naira must have a job. Learn to assign all your income to expenses, savings, or investments before the month even begins. Control your money, don't let it control you.</p>
+                            <a href="https://www.fidelity.com/learning-center/smart-money/zero-based-budgeting" target="_blank">Fidelity Guide: What is Zero-Based Budgeting and How Does it Work?</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-receipt fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Understanding Good vs. Bad Debt</h4>
+                            <p class="card-text">Bad debt (high-interest loans) drains wealth. Good debt (like student loans or business capital) can create future wealth. Learn the difference and minimize the bad.</p>
+                            <a href="https://www.unionbankng.com/resources-2/good-debt-vs-bad-debt-what-every-adult-should-know/" target="_blank">Union Bank of Nigeria: Good Debt vs. Bad Debt Explained</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+                        <div class="card card-custom p-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Building an Emergency Fund</h4>
+                            <p class="card-text">Your financial safety net. Aim to save 3-6 months' worth of living expenses in an easily accessible, high-yield account. Protect yourself from unexpected expenses like medical bills.</p>
+                            <a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" target="_blank">CFPB Guide: An Essential Guide to Building an Emergency Fund</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="economics" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">The World of Economics & Markets</h2>
+                <p class="text-center mb-5 lead">A breakdown of the investment terms you need to know.</p>
+
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <h4 data-aos="fade-right" class="mb-4">Core Investment Vehicles 📈</h4>
+                        <p data-aos="fade-right" data-aos-delay="100">A **<span class="economic-term" title="A financial instrument representing ownership in a public company. Gives the holder a claim on the company's assets and earnings.">Company Share (Stock)</span>** is a fractional ownership of a company. When the company performs well, the stock price generally increases, and you may receive dividends.</p>
+                        <p data-aos="fade-right" data-aos-delay="200">A **<span class="economic-term" title="A debt security issued by a government or corporation. When you buy a bond, you are lending money, and the issuer promises to pay you back with interest.">Bond</span>** is essentially an I.O.U. You lend money to a government or corporation, and they promise to pay you back the principal plus fixed interest over time. They are generally considered lower risk than stocks.</p>
+                        <p data-aos="fade-right" data-aos-delay="300">**<span class="economic-term" title="The practice of trading currencies on a global market. It involves speculating on the changing value of one currency against another (e.g., USD vs. NGN).">Foreign Exchange (Forex)</span>** is the global marketplace for trading currencies. Its high volatility makes it a high-risk, high-reward investment, often favored by day traders. <br>
+                        (<b>Advice from bro Emmanuel: </b> Be careful about Forex oooooo, i am not advising you to go into Forex, i am <b>just trying to inform you</b> about what Forex is about. I AM NOT TELLING YOU OR ADVISING YOU TO GO INTO FOREX OOOOOOOO )</p>
+
+                        
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h4 data-aos="fade-left" class="mb-4">Key Economic Definitions 📊</h4>
+                        <div class="p-3 bg-white card-custom" data-aos="fade-left" data-aos-delay="100">
+                            <h5 class="text-primary">Market Value</h5>
+                            <p>The **<span class="economic-term" title="The price at which a specific asset (like a stock or property) can be expected to sell in a competitive open market.">Market Value</span>** is the current price a specific asset would fetch in the open marketplace. It's determined by supply and demand, not necessarily the company's book value.</p>
+                        </div>
+                        <div class="p-3 bg-white card-custom mt-3" data-aos="fade-left" data-aos-delay="200">
+                            <h5 class="text-primary">Inflation</h5>
+                            <p>**<span class="economic-term" title="A sustained increase in the general price level of goods and services in an economy over a period of time, resulting in a decrease in the purchasing power of money.">Inflation</span>** is the rate at which the general level of prices for goods and services is rising, and consequently, the purchasing power of your money is falling.</p>
+                        </div>
+                        <div class="p-3 bg-white card-custom mt-3" data-aos="fade-left" data-aos-delay="300">
+                            <h5 class="text-primary">GDP (Gross Domestic Product)</h5>
+                            <p>The total monetary or market value of all the finished goods and services produced within a country's borders in a specific time period. It is the most common measure of a country's economic health.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="business" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Starting Your Business: From Idea to Launch 💡</h2>
+                <div class="row g-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h4 class="text-primary">Phase 1: Validation and Strategy</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-white card-custom my-2">Identify a genuine problem in your community or industry. Your business must solve a pain point.</li>
+                            <li class="list-group-item bg-white card-custom my-2">Create a **Minimum Viable Product (MVP)**—the simplest version of your product—to test with real customers before full investment.</li>
+                            <li class="list-group-item bg-white card-custom my-2">Draft a basic **Business Plan** covering your target market, operations, and financial projections.</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <h4 class="text-primary">Phase 2: Funding and Legal</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-white card-custom my-2">Source **Seed Capital**—consider bootstrapping (self-funding), grants, or family/friends before seeking VCs.</li>
+                            <li class="list-group-item bg-white card-custom my-2">**Register Your Business** with the Corporate Affairs Commission (CAC) to make it a legal entity.</li>
+                            <li class="list-group-item bg-white card-custom my-2">Secure necessary **Permits and Licenses** specific to your industry and location in Nigeria.</li>
+                        </ul>
+                    </div>
+                    <div class="col-12 mt-5 text-center" data-aos="fade-up">
+                        <h4 class="text-primary mb-3">The Lean Startup Principle</h4>
+                        <p class="lead">**Build-Measure-Learn.** Start small, gather data (measure), and pivot or refine your product based on that data (learn). Don't waste capital on features customers don't want.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="success" class="py-5 bg-light-grey">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-down">Building the Ascent: Inspiring Success Stories 🌟</h2>
+
+                <div class="row g-4">
+                    <div class="col-md-6" data-aos="zoom-in-up" data-aos-delay="100">
+                        <div class="card success-card shadow">
+                            <!-- <img src="https://via.placeholder.com/600x400/861a36/FFFFFF?text=Successful+Male+Entrepreneur" class="card-img-top" alt="Successful Male Entrepreneur"> -->
+                            <div class="card-body">
+                                <h4 class="card-title text-primary">Segun Adebayo: Tech Solutions</h4>
+                                <h6 class="text-muted">From Student Dorm Room to Global App</h6>
+                                <p class="card-text">Segun began his tech journey coding simple automation scripts in his university hostel. He focused on solving the campus-wide problem of data management. This led to his first startup, an ed-tech platform that secured seed funding from a Nigerian VC firm and now operates across four West African countries. His key was **identifying a localized, high-frequency problem** and building the solution himself.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="zoom-in-up" data-aos-delay="300">
+                        <div class="card success-card shadow">
+                            <!-- <img src="https://via.placeholder.com/600x400/861a36/FFFFFF?text=Successful+Female+Entrepreneur" class="card-img-top" alt="Successful Female Entrepreneur"> -->
+                            <div class="card-body">
+                                <h4 class="card-title text-primary">Aisha Bello: Sustainable Fashion</h4>
+                                <h6 class="text-muted">Turning Passion into a Purpose-Driven Brand</h6>
+                                <p class="card-text">While studying Environmental Science, Aisha recognized the massive waste in the fashion industry. She started a small line of upcycled, ethically sourced clothing. She used her final year project to develop a sustainable supply chain model and leveraged social media to build a strong, value-driven brand identity. Her success is a testament to **marrying personal values with a profitable, modern business model.**</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-5 text-center bg-white">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">Ready to Start Your Ascent?</h2>
+                <p class="lead mb-4">Join the **29's Ascent** community and get access to exclusive workshops and funding advice tailored for Nigerian students.</p>
+                <form class="row justify-content-center">
+                     
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="m-0">&copy; 2025 **29's Ascent**. All Rights Reserved. | Empowering the Future of Nigeria.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="bootstrap.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,      // animations will take 1 second
+            once: true,          // animation only happens once
+            mirror: false,       // whether elements should animate out while scrolling past them
+        });
+
+        // Toggle Sidebar Function for Mobile Menu
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside (on the main content) - optional enhancement
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('.navbar-toggler');
+            
+            // Check if the sidebar is open and the click is outside the sidebar AND not on the toggle button
+            if (sidebar.classList.contains('show') && !sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                toggleSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

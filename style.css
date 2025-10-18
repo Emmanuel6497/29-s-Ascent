@@ -1,0 +1,290 @@
+:root {
+    --primary-color: #A31F41; /* Deep Burgundy/Maroon */
+    --secondary-color: #F8B400; /* Gold/Amber */
+    --text-dark: #2c3e50;
+    --text-light: #ecf0f1;
+    --font-poppins: 'Poppins', sans-serif;
+}
+
+button a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Global Reset and Typography */
+
+/* Caption Section */
+#caption{
+    position: absolute;
+    top:30%;
+}
+
+#caption2{
+    position: absolute;
+    top:30%;
+}
+
+#caption3{
+    position: absolute;
+    top:30%;
+}
+
+#caption4{
+    position: absolute;
+    top:30%;
+}
+
+#caption5{
+    position: absolute;
+    top:30%;
+}
+
+#caption6{
+    position: absolute;
+    top:30%;
+}
+
+#caption7{
+    position: absolute;
+    top:20%;
+}
+
+/* Caption section ends */
+
+body {
+    font-family: var(--font-poppins);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+h1, h2, h3, .display-3, .display-4, .display-5 {
+    font-weight: 700;
+}
+.text-warning {
+    color: var(--secondary-color) !important;
+}
+
+/* 1. Navbar Customization (Modern and Clean) */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    padding: 0.8rem 0;
+}
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--primary-color) !important;
+}
+.nav-link {
+    font-weight: 500;
+    color: var(--text-dark) !important;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 3px solid transparent;
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    border-bottom: 3px solid var(--secondary-color);
+}
+.nav-cta-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-left: 15px;
+    transition: background-color 0.3s;
+}
+.nav-cta-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+}
+.menu-toggle-icon {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/* Mobile Sidebar Styling (Offcanvas) */
+.custom-sidebar {
+    background-color: var(--text-dark); /* Dark background for unique contrast */
+    color: white;
+}
+.custom-sidebar .offcanvas-title {
+    color: var(--secondary-color);
+    font-weight: 900;
+}
+.custom-sidebar .nav-link {
+    color: black !important;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+.custom-sidebar .nav-link:hover {
+    background-color: var(--primary-color);
+}
+
+/* 2. Full-Screen Carousel Styling */
+.full-height-carousel {
+    height: 95vh; /* Takes up almost the whole screen */
+    margin-top: 56px; /* Space for the fixed navbar */
+}
+.carousel-item {
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.carousel-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay for text contrast */
+}
+.carousel-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: 0; /* Override Bootstrap default padding */
+}
+.carousel-caption h1, .carousel-caption p {
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+.carousel-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+    font-weight: 600;
+    border: none;
+    transition: transform 0.3s;
+}
+.carousel-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* 3. Section Styling */
+main {
+    padding-top: 0;
+}
+.card-dna {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.card-dna:hover {
+    box-shadow: 0 15px 40px rgba(163, 31, 65, 0.1);
+    transform: translateY(-5px);
+}
+
+/* Ascent Hub */
+.image-placeholder {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+.student-benefits {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+.student-benefits li {
+    margin-bottom: 0.5rem;
+    text-align: left;
+    color: var(--primary-color);
+}
+.student-benefits .fa-check-circle {
+    color: var(--secondary-color);
+}
+
+/* Salvation Section */
+.salvation-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #7d1832 100%);
+}
+.salvation-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.salvation-box h3 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+}
+.salvation-cta {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+.salvation-cta:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Gallery Cards (Picture Emphasis) */
+.gallery-card {
+    border: none;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.gallery-card:hover {
+    transform: translateY(-5px);
+}
+.gallery-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-top-left-radius: calc(0.375rem - 1px);
+    border-top-right-radius: calc(0.375rem - 1px);
+    transition: transform 0.5s;
+}
+.gallery-card:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+
+/* 4. SCROLL ANIMATIONS (Unique and Dynamic) */
+.scroll-anim {
+    opacity: 0; /* Hidden initially */
+    transition: opacity 1s ease-out, transform 1s ease-out; /* Base transition */
+}
+/* Styles for when .show is added by JS */
+.fade-in-up {
+    transform: translateY(50px);
+}
+.slide-in-left {
+    transform: translateX(-50px);
+}
+.slide-in-right {
+    transform: translateX(50px);
+}
+.zoom-in {
+    transform: scale(0.9);
+}
+/* Staggered animation for cards */
+.scroll-anim[data-delay].show {
+    transition-delay: calc(var(--delay) * 1ms);
+}
+/* Final visible state */
+.scroll-anim.show {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+}
+
+/* 5. Mobile Adjustments */
+@media (max-width: 992px) {
+    .full-height-carousel {
+        height: 70vh;
+    }
+    .carousel-caption h1 {
+        font-size: 2.5rem;
+    }
+    .carousel-caption p {
+        font-size: 1.2rem;
+    }
+    .carousel-btn {
+        padding: 10px 20px;
+    }
+}
